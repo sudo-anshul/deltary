@@ -1,0 +1,59 @@
+.overview .hero{grid-template-columns:1fr 1fr;min-height:clamp(530px,44vw,830px)}
+.overview .copy{padding:clamp(36px,4.1vw,82px) 2vw clamp(40px,4.5vw,90px) var(--pad)}
+.overview .copy h1{margin-top:clamp(50px,6.4vw,125px);font-size:clamp(42px,5.45vw,108px);line-height:1.015;letter-spacing:-.056em}
+.overview .copy p{max-width:39ch;margin-block:var(--d-s6) var(--d-s10)}
+.overview small,.plateTitle,.plateNote{font:var(--d-label)/1.5 var(--d-mono)}
+.overview .copy small{display:flex;align-items:center;gap:12px}
+.overview .copy small:before{content:'';width:12px;height:12px;background:var(--d-graphite);border-right:4px solid var(--d-lime)}
+.overview .art{background:linear-gradient(125deg,#1a2022,var(--d-graphite) 55%,#171c1e);display:flex;flex-direction:column;justify-content:center;isolation:isolate;color:white;padding-block:54px 72px}
+.planes{width:100%;display:block;font-family:var(--d-mono)}
+.sheet{color:#8f999b}
+.kept{color:#e6eceb}
+.cut{color:var(--d-lime);transform:translateY(-72px)}
+.plateTitle,.plateNote{position:absolute;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between;color:#c2c8c7;gap:8px}
+.plateTitle{top:6%}
+.plateTitle b,.plateNote b{font-weight:400;color:white}
+.plateNote{bottom:6%;justify-content:flex-start;gap:22px}
+.plateNote b{color:var(--d-lime)}
+.overview #pause{border:1px solid #ffffff55;background:none;right:5%;bottom:4%;height:44px;width:44px;font-size:21px}
+.overview #pause:hover{background:#ffffff16}
+.overview #pause[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+.drawing .sheet{animation:stack .52s var(--d-ease) var(--delay) backwards}
+.drawing .cut{animation:stack .52s var(--d-ease) var(--delay) backwards,extract .85s var(--d-ease) 1.3s both}
+.drawing .leader,.drawing .plateNote b{animation:reveal .45s 2s backwards}
+@keyframes stack{from{opacity:0;transform:translate(18px,12px)}to{opacity:1;transform:translate(0)}}
+@keyframes extract{0%,35%{transform:translateY(0)}100%{transform:translateY(-72px)}}
+@keyframes reveal{from{opacity:0}}
+}
+.overview .feature h2,.overview .features h2{margin-top:var(--d-s6);max-width:18ch}
+.overview .features h2{max-width:26ch}
+.overview .example{background:var(--d-wash);padding:clamp(20px,3vw,56px)}
+.exTitle,.ruleLine{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.exTitle{margin-bottom:var(--d-s8)}
+.exTitle output{font-size:var(--d-heading);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ruleLine b{font-weight:500}
+.overview .band{height:12px;background:linear-gradient(90deg,var(--d-graphite) var(--end,86.11%),var(--d-rule) 0);margin:10px 0 24px}
+.overview .short{--end:22.22%}
+.overview .band:after{background:var(--d-graphite);box-shadow:0 0 0 2px white}
+.overview .example input{display:block;height:28px;accent-color:var(--d-graphite)}
+.proof{display:grid;gap:6px;border-top:1px solid var(--d-rule);margin-top:24px;padding-top:20px}
+.proof code{font-size:clamp(12px,1.1vw,17px);overflow-wrap:anywhere}
+.overview .features a{padding:clamp(22px,2.5vw,48px)}
+.overview .features h3{margin-top:36px}
+.overview .features span{font-size:16px;font-weight:500}
+.overview .closing a.accent{background:var(--d-lime);color:var(--d-graphite)}
+.overview .closing a.accent:hover{background:white}
+@media(min-width:721px) and (max-width:1040px){.overview .actions a{gap:10px;padding:11px;font-size:14px}.plateNote{gap:6px;align-items:start;flex-direction:column}.overview .hero{min-height:470px}}
+@media(max-width:720px){
+.overview .copy{padding:36px var(--pad)}
+.overview .copy h1{font-size:clamp(36px,10vw,64px);margin-top:36px}
+.overview .copy p{margin-block:18px 28px}
+.overview .art{height:auto;padding-block:50px 68px}
+.plateNote,.plateTitle{font-size:12px;gap:12px}
+.overview .copy .actions a{font-size:14px;gap:8px;padding:12px}
+.overview .feature{padding-block:48px}
+.overview .features h3{margin-top:20px}
+}
+@media(max-width:420px){.plateNote{flex-direction:column;gap:0;align-items:start}.ruleLine{font-size:14px}.overview .copy .actions a{font-size:13px;padding:10px;gap:5px;min-height:46px}}
+@media(max-width:350px){.overview .copy .actions a{width:100%}.exTitle{flex-wrap:wrap}}
