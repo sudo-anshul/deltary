@@ -1,0 +1,1 @@
+Could you spare 15 minutes to review two synthetic Jira changes? We are testing the workflow. No preparation or personal code is needed. With your permission I will note timing, conclusions and friction anonymously. You can stop at any time.
