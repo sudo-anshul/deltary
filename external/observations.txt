@@ -1,0 +1,8 @@
+{ cap: 20000000, size: 19999999, raw: true, inclusive: true }
+{ cap: 20000000, size: 20000000, raw: false, inclusive: true }
+{ cap: 20000000, size: 20000001, raw: false, inclusive: false }
+{ cap: 20000000, size: 21000000, raw: false, inclusive: false }
+{ cap: 10000000, size: 9999999, raw: true, inclusive: true }
+{ cap: 10000000, size: 10000000, raw: false, inclusive: true }
+{ cap: 10000000, size: 10000001, raw: false, inclusive: false }
+{ cap: 10000000, size: 11000000, raw: false, inclusive: false }
