@@ -14,3 +14,10 @@ node_modules/
 /qa/*.html
 /ci/*.zip
 node_modules
+/sample-*/
+/jira-*/
+/fixture/
+/returns/
+/uploads/
+deltary.test.mjs
+/Deltary-Forge.zip
