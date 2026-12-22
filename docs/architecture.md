@@ -24,3 +24,40 @@ flowchart TD
 ## Release checks
 
 Use a disposable issue on a clean Jira site. Confirm an independent administrator can install using the intended link. Have two authorized identities read the same issue and check that one reviewer cannot see or alter the other’s baseline or reports. Check a denied identity separately through Jira and Rovo. Record actual results independently of offline test outcomes.
+
+## What a report proves
+
+A matching report answers one question. Did the tested commit produce the expected output for each supported input on this confirmed comparison?
+
+```mermaid
+sequenceDiagram
+  actor Reviewer
+  participant Jira as Jira panel
+  participant Forge as Forge resolver
+  participant Runner as Local verifier
+  Reviewer->>Jira: Confirm 30 to 7 days
+  Jira->>Forge: Recheck issue and active baseline
+  Forge-->>Reviewer: Export exact test bytes
+  Reviewer->>Runner: Run against two trusted commits
+  Runner-->>Reviewer: Return JSON and first mismatch
+  Reviewer->>Jira: Import report
+  Jira->>Forge: Validate identity and results
+  alt Wrong issue or comparison
+    Forge-->>Jira: Reject and retain current evidence
+  else Exact replay
+    Forge-->>Jira: Keep history unchanged
+  else New matching report
+    Forge-->>Jira: Show result and source
+  end
+```
+
+| Question | What to check |
+| --- | --- |
+| Does the report apply now? | Compare the issue, active baseline and confirmed revision. A new confirmation can leave a passing result in history. |
+| Which code ran? | Inspect both commit IDs, the adapter path and each adapter digest. Import order says nothing about Git chronology. |
+| Did the expected test run? | The importer checks the exported test digest and consistency of the reported outcomes. For a digest mismatch, export the test again and rerun it unchanged. |
+| Where did the result come from? | Manual imports are self-reported. A run link provides context. The pinned fixture has a separate [artifact review procedure](../ci/collect.cjs) and [verification tests](../tests/phase18.test.js). |
+
+### Reproduce the failure
+
+After installing dependencies, run `node qa/workflow.cjs` from the root. It clones the bundled fixture into a temporary directory, compares the generated reports with the saved examples and checks rejection of an edited test. The expected first mismatch is day 2. The corrected commit matches 367 inputs. Neither result establishes what is running in production.

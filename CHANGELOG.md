@@ -13,14 +13,14 @@ Dates use India Standard Time. Local artifact dates indicate when a file was sav
 | Dec 16 | Forge development reached 2.6.0. The offline exercise paired a broken fix and a corrected implementation. | Phase 15B and 16 release notes |
 | Dec 17 | The fixture workflow succeeded at 01:35 IST. The project added evidence checks and documented Forge development 2.7.0. | [GitHub run](https://github.com/sudo-anshul/deltary-policy-demo/actions/runs/49892603949) and Phase 17–19 notes |
 | Dec 20 | The Director’s Cut demo was rendered. | Local MP4 date |
-| Dec 21 | The production deployment was recorded and the cinematic trailer was rendered. | Phase 20 release record and local trailer MP4 date |
+| Dec 21 | The production deployment was recorded and the product intro was rendered. | Phase 20 release record and local product intro MP4 date |
 | Dec 22 | Both videos were published and the product source was imported into this private repository. | YouTube Studio and [initial repository import](https://github.com/sudo-anshul/deltary/commit/b3292ae6) |
 
 ## 22 December 2026 · Product repository
 
 - Consolidated the Forge application, website sources, verifier and test harnesses in a private repository.
 - Retained the original Forge identity and the separate trusted workflow repository.
-- Added the [demo](https://youtu.be/1at9KOVC1UE), [trailer](https://youtu.be/fLvSODNnzqI) and a reproducible [review exercise](judge/README.md).
+- Added the [demo](https://youtu.be/1at9KOVC1UE), [product intro](https://youtu.be/fLvSODNnzqI) and a reproducible [review exercise](judge/README.md).
 
 ## 21 December 2026 · Forge production 2.0.0
 
