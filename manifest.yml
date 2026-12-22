@@ -1,0 +1,51 @@
+app:
+  id: ari:cloud:ecosystem::app/021f39c6-aac3-4cb3-a250-898513ecfbe9
+  rovo:
+    tag: deltary
+    keywords: [jira, policy, comparison, regression]
+    description: Compare confirmed Jira policy boundaries and read self-reported test evidence.
+  runtime:
+    name: nodejs22.x
+modules:
+  llm:
+    - key: handoff-suggestions
+      model:
+        - claude
+  jira:issuePanel:
+    - key: handoff-review
+      title: Deltary
+      resource: panel
+      resolver:
+        function: review
+      icon: resource:panel;icon.svg
+  rovo:mcp:
+    - key: handoff-mcp
+      name: Deltary
+      tools:
+        - get-change-example
+  action:
+    - key: get-change-example
+      name: Get confirmed policy difference
+      function: compare
+      actionVerb: GET
+      description: Read the first changed input for returns, upload limits or trial
+        duration and any user-imported test results.
+      inputs:
+        issueKey:
+          title: Jira issue
+          type: string
+          required: true
+          description: Jira issue key such as STORE-17
+  function:
+    - key: compare
+      handler: index.compare
+    - key: review
+      handler: index.handler
+resources:
+  - key: panel
+    path: static/panel
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - storage:app
