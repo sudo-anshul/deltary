@@ -1,0 +1,5 @@
+app:
+  rovo:
+    tag: deltary
+    keywords: [jira, policy, comparison, regression]
+    description: Compare confirmed Jira policy boundaries and read self-reported test evidence.

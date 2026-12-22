@@ -1,0 +1,120 @@
+/* Deltary 1.0 — shared public tokens. The panel inherits compact density. */
+:root {
+  --d-graphite:#22292b;
+  --d-lime:#d6e56a;
+  --d-ink:#161616;
+  --d-copy:#393939;
+  --d-muted:#52595b;
+  --d-paper:#ffffff;
+  --d-wash:#f4f5f5;
+  --d-tint:#f6f9eb;
+  --d-rule:#d6dada;
+  --d-control:#727b7d;
+  --d-hover:#353b3c;
+  --d-pressed:#101315;
+  --d-pass:#206049;
+  --d-fail:#992d21;
+  --d-warning:#85400c;
+  --d-surface:var(--d-paper);
+  --d-text:var(--d-ink);
+  --d-action:var(--d-graphite);
+  --d-on-action:var(--d-paper);
+  --d-sans:PlexSans,Arial,sans-serif;
+  --d-mono:PlexMono,ui-monospace,monospace;
+  --d-display:clamp(3rem,5.55vw,6.625rem);
+  --d-title:clamp(2.25rem,3.65vw,4.5rem);
+  --d-heading:clamp(1.375rem,2vw,2.125rem);
+  --d-lead:clamp(1.0625rem,1.35vw,1.4375rem);
+  --d-body:1rem;
+  --d-ui:.875rem;
+  --d-label:.8125rem;
+  --d-caption:.75rem;
+  --d-tight:-.045em;
+  --d-s1:4px;
+  --d-s2:8px;
+  --d-s3:12px;
+  --d-s4:16px;
+  --d-s5:20px;
+  --d-s6:24px;
+  --d-s8:32px;
+  --d-s10:40px;
+  --d-s12:48px;
+  --d-s16:64px;
+  --d-s24:96px;
+  --d-s32:128px;
+  --d-gutter:clamp(22px,4.5vw,88px);
+  --d-section:clamp(60px,7vw,135px);
+  --d-measure:52ch;
+  --d-columns:12;
+  --d-nav:54px;
+  --d-target:44px;
+  --d-compact:36px;
+  --d-radius:0px;
+  --d-fast:140ms;
+  --d-standard:220ms;
+  --d-reveal:360ms;
+  --d-ease:cubic-bezier(.2,0,.18,1);
+  --d-mark:url("DELTA_MARK");
+}
+@media(max-width:960px){:root{--d-columns:8}}
+@media(max-width:720px){:root{--d-columns:4}}
+@media(prefers-color-scheme:dark){
+  :root[data-ds=panel]{
+    --d-surface:#1d2125;--d-text:#f4f4f4;--d-muted:#c6c6c6;--d-rule:#52595b;
+    --d-action:var(--d-lime);--d-on-action:var(--d-pressed);--d-hover:#e4f385;
+    --d-control:#a1abad;--d-wash:#292e30;--d-pass:#9ae0be;--d-fail:#ffb3a8;
+  }
+}
+[data-ds] body{font-family:var(--d-sans)}
+[data-ds] :is(pre,code,kbd){font-family:var(--d-mono)}
+[data-ds] :is(.brand i, .ds-mark),[data-ds=panel] header:before{
+  display:inline-block;width:1.18em;height:1.18em;flex:none;
+  background:var(--d-mark) center/contain no-repeat;clip-path:none;transform:none;border:0;border-radius:0
+}
+[data-ds] :is(a,button,summary,input,textarea,select){
+  transition:background-color var(--d-fast) var(--d-ease),color var(--d-fast) var(--d-ease),border-color var(--d-fast) var(--d-ease)
+}
+[data-ds] :is(.accent,.primary,.ds-button),[data-ds=panel] button:not(.secondary){
+  color:var(--d-on-action);background:var(--d-action);border-radius:var(--d-radius);
+}
+[data-ds] :is(.accent,.primary,.ds-button):hover:not(:disabled),[data-ds=panel] button:not(.secondary):hover:not(:disabled){
+  background:var(--d-hover);filter:none
+}
+[data-ds] :is(.accent,.primary,.ds-button):active:not(:disabled){background:var(--d-pressed)}
+[data-ds] :is(.ds-button,.ds-outline){
+  display:inline-flex;align-items:center;justify-content:space-between;gap:var(--d-s6);
+  min-height:var(--d-target);padding:0 var(--d-s4);font:500 var(--d-ui)/1.4 var(--d-sans);
+  cursor:pointer;border:1px solid transparent;border-radius:var(--d-radius)
+}
+[data-ds] .ds-outline{color:var(--d-text);background:var(--d-surface);border-color:currentColor}
+[data-ds] .ds-outline:hover{background:var(--d-wash)}
+[data-ds] button:disabled{cursor:not-allowed;opacity:.46}
+[data-ds] :is(.ds-input,#uuid){font:var(--d-ui)/1.5 var(--d-sans);padding:var(--d-s3);min-height:var(--d-target);width:100%;background:var(--d-wash);color:var(--d-text);border:0;border-bottom:2px solid var(--d-control);border-radius:0}
+[data-ds] [aria-invalid=true]{border-color:var(--d-fail)}
+[data-ds] :is(.yes,.ds-pass){color:var(--d-pass)}
+[data-ds] :is(.no,.ds-fail){color:var(--d-fail)}
+[data-ds] :is(button,a,input,summary,select,textarea,[tabindex="0"]):focus-visible{
+  outline:2px solid var(--d-graphite);outline-offset:-2px;box-shadow:inset 0 0 0 4px var(--d-lime)
+}
+[data-ds=panel] :is(button,label,form input){min-height:var(--d-compact)}
+@media(pointer:coarse){[data-ds] :is(button,summary,label){min-height:var(--d-target)}}
+@media(prefers-reduced-motion:reduce){
+  :root{--d-fast:0ms;--d-standard:0ms;--d-reveal:0ms}
+  [data-ds] *,[data-ds] *::before,[data-ds] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media(forced-colors:active){[data-ds] :focus-visible{outline:3px solid Highlight!important}[data-ds] button{border:1px solid ButtonText}}
+/* Jira panel and Playground share the same revision controls. */
+.revisionLog{margin:18px 0;max-width:820px;font-family:var(--d-sans)}
+.revisionLog .revisionContext{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1px;background:var(--d-rule);margin-bottom:16px}
+.revisionContext>div,.staleNote{padding:16px;background:var(--d-wash)}
+.revisionEntry{padding:18px 0;border-top:1px solid var(--d-rule)}
+.revisionLog :is(small,b,span,code){display:block;overflow-wrap:anywhere;margin:5px 0}
+.revisionLog b{font-weight:500;font-size:16px}
+.revisionLog :is(small,code){font:12px/1.5 var(--d-mono);color:var(--d-muted)}
+.revisionLog :is(p,span){font-size:14px;line-height:1.55;color:var(--d-copy)}
+.revisionLog summary{cursor:pointer;padding:14px 0;font-size:15px}
+.revisionLog button{padding:12px 16px;background:var(--d-graphite);color:white;margin:10px 0 20px}
+.revisionLog button:hover{background:var(--d-hover)}
+
+.reportLinks{display:flex;flex-wrap:wrap;gap:8px 16px;margin-block:12px;font-size:13px;overflow-wrap:anywhere}
+.reportLinks a{color:inherit;text-decoration:underline;text-underline-offset:3px}
