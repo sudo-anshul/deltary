@@ -1,0 +1,16 @@
+node_modules/
+.env*
+*.pem
+*.key
+.DS_Store
+*.log
+/Preview.html
+/Deltary*.html
+/index.html
+/static/panel/app.js
+/static/panel/plex.woff2
+/static/panel/OFL.txt
+/static/panel/system.css
+/qa/*.html
+/ci/*.zip
+node_modules
